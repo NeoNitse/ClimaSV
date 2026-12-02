@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/data/clima_mock.php';
+require_once __DIR__ . '/includes/clima_api.php';
 
 $departamentoPorDefecto = 'santa-ana';
 $parametroDepartamento = (isset($_GET['departamento']) && is_string($_GET['departamento']))
@@ -12,7 +13,7 @@ $departamentoSeleccionado = array_key_exists($parametroDepartamento, $departamen
     ? $parametroDepartamento
     : $departamentoPorDefecto;
 
-$climaActual = $departamentos[$departamentoSeleccionado];
+$climaActual = obtenerClimaDepartamento($departamentoSeleccionado, $departamentos);
 
 include 'includes/header.php';
 include 'includes/contenido.php';

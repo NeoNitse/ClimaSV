@@ -63,6 +63,13 @@
                 </article>
             </section>
 
-            <p class="data-note">Datos de referencia locales (Fase 3)</p>
+            <?php $esFuenteApi = ($climaActual['fuente'] ?? 'mock') === 'api'; ?>
+            <p class="data-note <?= $esFuenteApi ? 'data-note--live' : 'data-note--mock' ?>" role="status">
+                <?php if ($esFuenteApi): ?>
+                    Datos en vivo · Open-Meteo (Actualizado <?= htmlspecialchars((string) ($climaActual['hora_actualizacion'] ?? ''), ENT_QUOTES, 'UTF-8') ?>)
+                <?php else: ?>
+                    Modo respaldo local · Sin conexión con Open-Meteo
+                <?php endif; ?>
+            </p>
         </div>
     </main>
