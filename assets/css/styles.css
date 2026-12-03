@@ -29,7 +29,7 @@ body {
   background-color: var(--color-fondo-base);
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-repeat: no-repeat;
   overflow-x: hidden;
   transition: background-image var(--transition-base);
@@ -45,13 +45,13 @@ svg {
 /* --------------------------------------------------------------------------
    1. Fondos Dinámicos por Estado Climático
    -------------------------------------------------------------------------- */
+
 .clima-soleado {
   background-image:
     linear-gradient(180deg, rgba(15, 61, 110, 0.22) 0%, rgba(15, 23, 42, 0.34) 100%),
     url('../img/fondos/bg-soleado.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-parcialmente-nublado {
@@ -60,7 +60,6 @@ svg {
     url('../img/fondos/bg-parcialmente-nublado.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-nublado {
@@ -69,7 +68,6 @@ svg {
     url('../img/fondos/bg-nublado.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-lluvia {
@@ -78,7 +76,6 @@ svg {
     url('../img/fondos/bg-lluvia.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-tormenta {
@@ -87,7 +84,6 @@ svg {
     url('../img/fondos/bg-tormenta.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-viento {
@@ -96,12 +92,12 @@ svg {
     url('../img/fondos/bg-viento.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 /* --------------------------------------------------------------------------
    2. Contenedor Base
    -------------------------------------------------------------------------- */
+
 .container {
   width: 100%;
   margin-inline: auto;
@@ -111,10 +107,11 @@ svg {
 /* --------------------------------------------------------------------------
    3. Encabezado Institucional y Selector de Departamento (Móvil primero)
    -------------------------------------------------------------------------- */
+
 .site-header {
-  background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--color-superficie-tarjeta);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border-bottom: 1px solid var(--color-borde);
   box-shadow: var(--shadow-sm);
   padding-block: var(--space-4);
@@ -242,6 +239,7 @@ svg {
 /* --------------------------------------------------------------------------
    4. Contenido Principal
    -------------------------------------------------------------------------- */
+
 .main-content {
   flex: 1;
   display: flex;
@@ -257,9 +255,9 @@ svg {
 
 /* Tarjeta Principal del Clima */
 .weather-hero {
-  background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--color-superficie-tarjeta);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
@@ -392,9 +390,9 @@ svg {
 
 .metric-card {
   min-width: 0;
-  background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--color-superficie-tarjeta);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -465,29 +463,63 @@ svg {
   line-height: var(--leading-snug);
 }
 
-/* Nota Discreta de Datos Locales */
+/* Nota Discreta de Origen de Datos */
 .data-note {
   align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   padding: var(--space-1) var(--space-4);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--color-texto-inverso);
   background-color: rgba(10, 43, 79, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-full);
   text-align: center;
 }
 
+.data-note--live::before,
+.data-note--mock::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.data-note--live {
+  background-color: rgba(10, 43, 79, 0.68);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.data-note--live::before {
+  background-color: var(--color-alerta-verde);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.28);
+}
+
+.data-note--mock {
+  background-color: rgba(10, 43, 79, 0.76);
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.data-note--mock::before {
+  background-color: var(--color-acento-claro);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
+}
+
 /* --------------------------------------------------------------------------
    5. Pie de Página
    -------------------------------------------------------------------------- */
+
 .site-footer {
   margin-top: auto;
   background-color: rgba(10, 43, 79, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--color-texto-inverso);
   padding-block: var(--space-4);
@@ -673,8 +705,12 @@ svg {
 
 /* Escritorio: >= 1024px */
 @media (min-width: 1024px) {
+  body {
+    background-attachment: fixed;
+  }
+
   .container {
-    max-width: 960px;
+    max-width: var(--container-max);
   }
 
   .header-inner {

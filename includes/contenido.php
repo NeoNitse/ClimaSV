@@ -22,6 +22,10 @@ $ubicacionTexto = $zonaDepartamento ? ($zonaDepartamento . ' • El Salvador') :
 
 $slugClima = preg_replace('/[^a-z0-9\-]/', '', (string) ($climaActual['estado_slug'] ?? 'soleado'));
 $rutaSvg = __DIR__ . '/../assets/icons/svg/' . $slugClima . '.svg';
+if (!defined('CLIMASV_INIT')) {
+    http_response_code(403);
+    exit;
+}
 ?>
     <main class="main-content">
         <div class="container content-stack">
@@ -119,6 +123,13 @@ $rutaSvg = __DIR__ . '/../assets/icons/svg/' . $slugClima . '.svg';
                 </article>
             </section>
 
-            <p class="data-note">Datos de referencia locales • Cobertura nacional (14 departamentos)</p>
+            <?php $esFuenteApi = ($climaActual['fuente'] ?? 'mock') === 'api'; ?>
+            <p class="data-note <?= $esFuenteApi ? 'data-note--live' : 'data-note--mock' ?>" role="status">
+                <?php if ($esFuenteApi): ?>
+                    Datos en vivo · Open-Meteo (Actualizado <?= htmlspecialchars((string) ($climaActual['hora_actualizacion'] ?? ''), ENT_QUOTES, 'UTF-8') ?>)
+                <?php else: ?>
+                    Modo respaldo local · Sin conexión con Open-Meteo
+                <?php endif; ?>
+            </p>
         </div>
     </main>
