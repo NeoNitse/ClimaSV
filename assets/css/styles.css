@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ClimaSV — Hoja de Estilos Principal (Fase 3)
+   ClimaSV — Hoja de Estilos Principal
    Portal Web Informativo del Clima en El Salvador
    Tecnología: CSS3 puro (Flexbox y CSS Grid, sin frameworks)
    ========================================================================== */
@@ -35,14 +35,15 @@ body {
   transition: background-image var(--transition-base);
 }
 
-img {
+img,
+svg {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
 /* --------------------------------------------------------------------------
-   1. Fondos Dinámicos por Estado Climático (con capa sutil de contraste)
+   1. Fondos Dinámicos por Estado Climático
    -------------------------------------------------------------------------- */
 .clima-soleado {
   background-image:
@@ -111,7 +112,7 @@ img {
    3. Encabezado Institucional y Selector de Departamento (Móvil primero)
    -------------------------------------------------------------------------- */
 .site-header {
-  background-color: var(--color-superficie-tarjeta);
+  background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-borde);
@@ -192,7 +193,7 @@ img {
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   color: var(--color-texto-principal);
-  background-color: var(--color-superficie-solida);
+  background-color: var(--color-superficie-solida, #FFFFFF);
   border: 1.5px solid var(--color-borde-fuerte);
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -256,7 +257,7 @@ img {
 
 /* Tarjeta Principal del Clima */
 .weather-hero {
-  background-color: var(--color-superficie-tarjeta);
+  background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -302,6 +303,9 @@ img {
 }
 
 .weather-location-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   color: var(--color-texto-secundario);
@@ -320,17 +324,30 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--color-borde);
   border-radius: var(--radius-lg);
   padding: var(--space-2);
   box-shadow: var(--shadow-sm);
 }
 
-.weather-icon {
+.weather-icon-wrap svg,
+.weather-icon-wrap .weather-icon {
   width: 80px;
   height: 80px;
   object-fit: contain;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.weather-icon-wrap svg path,
+.weather-icon-wrap svg circle,
+.weather-icon-wrap svg line,
+.weather-icon-wrap svg polyline,
+.weather-icon-wrap svg polygon,
+.weather-icon-wrap svg rect {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .weather-temp-block {
@@ -344,6 +361,7 @@ img {
   font-family: var(--font-titulos);
   font-size: var(--text-temp);
   font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--color-texto-principal);
   letter-spacing: -0.03em;
@@ -368,13 +386,13 @@ img {
 /* Cuadrícula de Métricas */
 .weather-metrics {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
 .metric-card {
   min-width: 0;
-  background-color: var(--color-superficie-tarjeta);
+  background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -384,13 +402,31 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-3);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .metric-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.metric-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secundario-oscuro);
+  background-color: rgba(30, 136, 229, 0.12);
+  border-radius: var(--radius-sm);
 }
 
 .metric-label {
@@ -403,18 +439,25 @@ img {
 }
 
 .metric-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
   font-family: var(--font-titulos);
   font-size: var(--text-2xl);
   font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
   line-height: var(--leading-tight);
   color: var(--color-primario);
   word-wrap: break-word;
 }
 
-.metric-unit {
+.metric-unit,
+.metric-value .weather-unit {
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   color: var(--color-texto-secundario);
+  vertical-align: baseline;
+  margin-left: 0;
 }
 
 .metric-value-text {
@@ -447,7 +490,7 @@ img {
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--color-texto-inverso);
-  padding-block: var(--space-5);
+  padding-block: var(--space-4);
 }
 
 .footer-inner {
@@ -490,7 +533,101 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   6. Media Queries Responsivas
+   6. Animación Exclusiva del Ícono según el Tipo de Clima
+   -------------------------------------------------------------------------- */
+.icon-clima-soleado svg,
+.icon-clima-soleado .weather-icon {
+  animation: animSoleado 4s ease-in-out infinite;
+}
+
+.icon-clima-parcialmente-nublado svg,
+.icon-clima-parcialmente-nublado .weather-icon {
+  animation: animParcialNublado 4s ease-in-out infinite;
+}
+
+.icon-clima-nublado svg,
+.icon-clima-nublado .weather-icon {
+  animation: animNublado 4.6s ease-in-out infinite;
+}
+
+.icon-clima-lluvia svg,
+.icon-clima-lluvia .weather-icon {
+  animation: animLluvia 2.6s ease-in-out infinite;
+}
+
+.icon-clima-tormenta svg,
+.icon-clima-tormenta .weather-icon {
+  animation: animTormenta 3.8s ease-in-out infinite;
+}
+
+.icon-clima-viento svg,
+.icon-clima-viento .weather-icon {
+  animation: animVientoGeneral 2.8s ease-in-out infinite;
+}
+
+.icon-clima-viento svg path:nth-of-type(1) {
+  animation: animOndaViento 2.2s ease-in-out infinite 0s;
+}
+
+.icon-clima-viento svg path:nth-of-type(2) {
+  animation: animOndaViento 2.2s ease-in-out infinite 0.25s;
+}
+
+.icon-clima-viento svg path:nth-of-type(3) {
+  animation: animOndaViento 2.2s ease-in-out infinite 0.5s;
+}
+
+@keyframes animSoleado {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.07) rotate(8deg); }
+}
+
+@keyframes animParcialNublado {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -4px); }
+}
+
+@keyframes animNublado {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes animLluvia {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes animTormenta {
+  0%, 74%, 100% {
+    transform: translate(0, 0) scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  77% {
+    transform: translate(-2px, 1px) scale(1.04);
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.65));
+  }
+  80% {
+    transform: translate(2px, -1px) scale(1.04);
+    filter: drop-shadow(0 0 2px transparent);
+  }
+  83% {
+    transform: translate(-1px, 0) scale(1.03);
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.65));
+  }
+}
+
+@keyframes animVientoGeneral {
+  0%, 100% { transform: translateX(-2px); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes animOndaViento {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(4px); }
+}
+
+/* --------------------------------------------------------------------------
+   7. Media Queries Responsivas
    -------------------------------------------------------------------------- */
 
 /* Tablet: 640px - 1023px */
@@ -531,10 +668,6 @@ img {
 
   .weather-temp-block {
     align-items: flex-start;
-  }
-
-  .weather-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -578,7 +711,8 @@ img {
     height: 112px;
   }
 
-  .weather-icon {
+  .weather-icon-wrap svg,
+  .weather-icon-wrap .weather-icon {
     width: 92px;
     height: 92px;
   }
