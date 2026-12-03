@@ -1,3 +1,8 @@
+/* ==========================================================================
+   ClimaSV — Hoja de Estilos Principal
+   Portal Web Informativo del Clima en El Salvador
+   Tecnología: CSS3 puro (Flexbox y CSS Grid, sin frameworks)
+   ========================================================================== */
 
 *,
 *::before,
@@ -24,7 +29,7 @@ body {
   background-color: var(--color-fondo-base);
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll;
   background-repeat: no-repeat;
   overflow-x: hidden;
   transition: background-image var(--transition-base);
@@ -36,6 +41,9 @@ img {
   height: auto;
 }
 
+/* --------------------------------------------------------------------------
+   1. Fondos Dinámicos por Estado Climático (con capa sutil de contraste)
+   -------------------------------------------------------------------------- */
 
 .clima-soleado {
   background-image:
@@ -43,7 +51,6 @@ img {
     url('../img/fondos/bg-soleado.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-parcialmente-nublado {
@@ -52,7 +59,6 @@ img {
     url('../img/fondos/bg-parcialmente-nublado.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-nublado {
@@ -61,7 +67,6 @@ img {
     url('../img/fondos/bg-nublado.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-lluvia {
@@ -70,7 +75,6 @@ img {
     url('../img/fondos/bg-lluvia.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-tormenta {
@@ -79,7 +83,6 @@ img {
     url('../img/fondos/bg-tormenta.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .clima-viento {
@@ -88,9 +91,11 @@ img {
     url('../img/fondos/bg-viento.svg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
+/* --------------------------------------------------------------------------
+   2. Contenedor Base
+   -------------------------------------------------------------------------- */
 
 .container {
   width: 100%;
@@ -98,11 +103,14 @@ img {
   padding-inline: var(--space-4);
 }
 
+/* --------------------------------------------------------------------------
+   3. Encabezado Institucional y Selector de Departamento (Móvil primero)
+   -------------------------------------------------------------------------- */
 
 .site-header {
   background-color: var(--color-superficie-tarjeta);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border-bottom: 1px solid var(--color-borde);
   box-shadow: var(--shadow-sm);
   padding-block: var(--space-4);
@@ -227,6 +235,9 @@ img {
   outline-offset: 2px;
 }
 
+/* --------------------------------------------------------------------------
+   4. Contenido Principal
+   -------------------------------------------------------------------------- */
 
 .main-content {
   flex: 1;
@@ -241,11 +252,11 @@ img {
   gap: var(--space-5);
 }
 
-
+/* Tarjeta Principal del Clima */
 .weather-hero {
   background-color: var(--color-superficie-tarjeta);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
@@ -362,8 +373,8 @@ img {
 .metric-card {
   min-width: 0;
   background-color: var(--color-superficie-tarjeta);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -421,8 +432,8 @@ img {
   font-weight: var(--weight-medium);
   color: var(--color-texto-inverso);
   background-color: rgba(10, 43, 79, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-full);
   text-align: center;
@@ -457,12 +468,15 @@ img {
   box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
 }
 
+/* --------------------------------------------------------------------------
+   5. Pie de Página
+   -------------------------------------------------------------------------- */
 
 .site-footer {
   margin-top: auto;
   background-color: rgba(10, 43, 79, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--blur-tarjeta));
+  -webkit-backdrop-filter: blur(var(--blur-tarjeta));
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--color-texto-inverso);
   padding-block: var(--space-5);
@@ -558,8 +572,12 @@ img {
 
 /* Escritorio: >= 1024px */
 @media (min-width: 1024px) {
+  body {
+    background-attachment: fixed;
+  }
+
   .container {
-    max-width: 960px;
+    max-width: var(--container-max);
   }
 
   .header-inner {

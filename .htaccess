@@ -1,0 +1,10 @@
+# ClimaSV — Configuración de seguridad para Apache
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Bloquear acceso HTTP directo (403 Forbidden) a carpetas internas y metadatos Git
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:includes|data|\.git)(?:/|$) - [F,L,NC]
+</IfModule>

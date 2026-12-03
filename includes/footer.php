@@ -1,3 +1,9 @@
+<?php
+if (!defined('CLIMASV_INIT')) {
+    http_response_code(403);
+    exit;
+}
+?>
     <footer class="site-footer">
         <div class="container footer-inner">
             <p class="footer-brand">
