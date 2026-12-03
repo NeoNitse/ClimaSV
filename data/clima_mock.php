@@ -1,9 +1,14 @@
 <?php
 declare(strict_types=1);
 
+if (!defined('CLIMASV_INIT')) {
+    http_response_code(403);
+    exit;
+}
+
 /**
- * ClimaSV — Datos meteorológicos locales de referencia (Fase 3)
- * En Fase 4 este arreglo servirá como respaldo local ante fallos de red o API.
+ * ClimaSV — Datos meteorológicos locales de referencia y respaldo
+ * Este catálogo sirve como respaldo local automático ante fallos de red o API.
  * Los 14 departamentos de El Salvador ordenados alfabéticamente.
  */
 

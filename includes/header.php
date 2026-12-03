@@ -1,10 +1,17 @@
+<?php
+if (!defined('CLIMASV_INIT')) {
+    http_response_code(403);
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="ClimaSV: Portal Web Informativo del Clima en El Salvador con consulta para los 14 departamentos.">
-    <title>ClimaSV | El Salvador</title>
+    <title>Clima en <?= htmlspecialchars($climaActual['nombre'], ENT_QUOTES, 'UTF-8') ?> | ClimaSV</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo-climasv.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">

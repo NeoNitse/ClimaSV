@@ -1,3 +1,9 @@
+<?php
+if (!defined('CLIMASV_INIT')) {
+    http_response_code(403);
+    exit;
+}
+?>
     <main class="main-content">
         <div class="container content-stack">
             <section class="weather-hero" aria-labelledby="departamento-titulo">
