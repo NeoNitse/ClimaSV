@@ -1,19 +1,21 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/data/clima_mock.php';
+$departamentos = require __DIR__ . '/data/clima_mock.php';
 
-$departamentoPorDefecto = 'santa-ana';
-$parametroDepartamento = (isset($_GET['departamento']) && is_string($_GET['departamento']))
-    ? strtolower(trim($_GET['departamento']))
-    : '';
+$slugPorDefecto = 'san-salvador';
+$departamentoSolicitado = isset($_GET['departamento'])
+    ? strtolower(trim((string) $_GET['departamento']))
+    : $slugPorDefecto;
 
-$departamentoSeleccionado = array_key_exists($parametroDepartamento, $departamentos)
-    ? $parametroDepartamento
-    : $departamentoPorDefecto;
+if (!array_key_exists($departamentoSolicitado, $departamentos)) {
+    $departamentoSolicitado = $slugPorDefecto;
+}
 
+$departamentoSeleccionado = $departamentoSolicitado;
 $climaActual = $departamentos[$departamentoSeleccionado];
+$claseClima = 'clima-' . $climaActual['estado_slug'];
 
-include 'includes/header.php';
-include 'includes/contenido.php';
-include 'includes/footer.php';
+require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/contenido.php';
+require __DIR__ . '/includes/footer.php';

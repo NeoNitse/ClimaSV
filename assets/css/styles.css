@@ -112,6 +112,8 @@ svg {
    3. Encabezado Institucional y Selector de Departamento (Móvil primero)
    -------------------------------------------------------------------------- */
 .site-header {
+  position: relative;
+  z-index: 30;
   background-color: var(--color-superficie-tarjeta, rgba(255, 255, 255, 0.90));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
